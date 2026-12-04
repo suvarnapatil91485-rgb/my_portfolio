@@ -1,3 +1,7 @@
+import heroAbstractImage from '../assets/images/hero_aiml_abstract_1796385924733.jpg';
+import eventBookingImage from '../assets/images/project_event_booking_1796385925748.jpg';
+import iplBookingImage from '../assets/images/project_ipl_booking_1796385926006.jpg';
+
 export type SkillCategory = 'Languages' | 'Frontend' | 'Backend & Tools';
 
 export interface SkillItem {
@@ -10,6 +14,9 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  summary: string;
+  highlights: string[];
+  techStack: string[];
   imagePath: string;
   imageAlt: string;
 }
@@ -27,9 +34,10 @@ export interface EducationRecord {
   degree: string;
   yearOfStudy: string;
   expectedGraduation: string;
+  coursework: string[];
 }
 
-export const HERO_IMAGE_PATH = '/src/assets/images/hero_aiml_abstract_1796385924733.jpg';
+export const HERO_IMAGE_PATH = heroAbstractImage;
 
 export const EDUCATION: EducationRecord = {
   institution: 'REVA University',
@@ -37,6 +45,12 @@ export const EDUCATION: EducationRecord = {
   degree: 'B.Tech in Artificial Intelligence and Machine Learning',
   yearOfStudy: 'Second-Year Undergraduate',
   expectedGraduation: '2029',
+  coursework: [
+    'Artificial Intelligence Foundations',
+    'Data Structures Using Python',
+    'Data Science Using Python',
+    'Web Application Engineering',
+  ],
 };
 
 export const SKILLS: SkillItem[] = [
@@ -56,14 +70,30 @@ export const PROJECTS: ProjectItem[] = [
     id: 'event-ticket-booking',
     title: 'Event Ticket Booking Web Application',
     category: 'Web Application',
-    imagePath: '/src/assets/images/project_event_booking_1796385925748.jpg',
+    summary:
+      'Interactive web application for discovering live events, selecting ticket tiers, and managing seat reservations through a responsive user interface.',
+    highlights: [
+      'Structured event browsing and ticket tier selection flow',
+      'Responsive component layout tailored for desktop and mobile screens',
+      'Backend-ready booking state integration powered by modern web tooling',
+    ],
+    techStack: ['React.js', 'Vite', 'JavaScript', 'CSS', 'Supabase'],
+    imagePath: eventBookingImage,
     imageAlt: 'Modern concert auditorium seating illuminated with deep violet and blue lighting',
   },
   {
     id: 'ipl-ticket-booking',
     title: 'IPL Ticket Booking Web Application',
     category: 'Web Application',
-    imagePath: '/src/assets/images/project_ipl_booking_1796385926006.jpg',
+    summary:
+      'Match-day ticket booking web application featuring fixture browsing, stadium stand selection, and streamlined reservation workflows.',
+    highlights: [
+      'Fixture-driven navigation with clear match and venue presentation',
+      'Interactive booking workflow built with reusable React components',
+      'Clean responsive styling designed for quick ticket selection on any device',
+    ],
+    techStack: ['React.js', 'Vite', 'JavaScript', 'HTML', 'CSS'],
+    imagePath: iplBookingImage,
     imageAlt: 'Twilight cricket stadium bowl with illuminated floodlight towers',
   },
 ];
@@ -95,4 +125,5 @@ export const NAV_LINKS = [
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Certifications', href: '#certifications' },
+  { label: 'Resume', href: '#resume' },
 ] as const;

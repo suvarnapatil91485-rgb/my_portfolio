@@ -8,6 +8,29 @@ function escapePdfText(input: string): string {
     .replace(/[^\x20-\x7E]/g, '-');
 }
 
+function wrapText(text: string, maxChars: number): string[] {
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let currentLine = '';
+
+  for (const word of words) {
+    if (!currentLine) {
+      currentLine = word;
+    } else if (currentLine.length + 1 + word.length <= maxChars) {
+      currentLine += ` ${word}`;
+    } else {
+      lines.push(currentLine);
+      currentLine = word;
+    }
+  }
+
+  if (currentLine) {
+    lines.push(currentLine);
+  }
+
+  return lines.length > 0 ? lines : [''];
+}
+
 interface PdfLine {
   text: string;
   fontSize: number;
@@ -18,33 +41,57 @@ interface PdfLine {
 function buildResumeLines(): PdfLine[] {
   const lines: PdfLine[] = [
     { text: 'B.Tech Artificial Intelligence & Machine Learning', fontSize: 18, bold: true },
-    { text: `${EDUCATION.yearOfStudy} | ${EDUCATION.institution}, ${EDUCATION.location}`, fontSize: 11, spacingBefore: 6 },
-    { text: 'EDUCATION', fontSize: 12, bold: true, spacingBefore: 20 },
-    { text: `${EDUCATION.degree}`, fontSize: 11, bold: true, spacingBefore: 8 },
+    {
+      text: `${EDUCATION.yearOfStudy} | ${EDUCATION.institution}, ${EDUCATION.location}`,
+      fontSize: 11,
+      spacingBefore: 6,
+    },
+    { text: 'EDUCATION', fontSize: 12, bold: true, spacingBefore: 18 },
+    { text: EDUCATION.degree, fontSize: 11, bold: true, spacingBefore: 8 },
     { text: `${EDUCATION.institution}, ${EDUCATION.location}`, fontSize: 10, spacingBefore: 4 },
-    { text: `Expected Graduation: ${EDUCATION.expectedGraduation}`, fontSize: 10, spacingBefore: 4 },
-    { text: 'TECHNICAL SKILLS', fontSize: 12, bold: true, spacingBefore: 20 },
+    {
+      text: `Expected Graduation: ${EDUCATION.expectedGraduation}`,
+      fontSize: 10,
+      spacingBefore: 4,
+    },
+    {
+      text: `Coursework: ${EDUCATION.coursework.join(', ')}`,
+      fontSize: 9.5,
+      spacingBefore: 4,
+    },
+    { text: 'TECHNICAL SKILLS', fontSize: 12, bold: true, spacingBefore: 18 },
     {
       text: SKILLS.map((skill) => skill.name).join('  |  '),
       fontSize: 10,
       spacingBefore: 8,
     },
-    { text: 'PROJECTS', fontSize: 12, bold: true, spacingBefore: 20 },
+    { text: 'PROJECTS', fontSize: 12, bold: true, spacingBefore: 18 },
   ];
 
   for (const project of PROJECTS) {
     lines.push({
       text: `- ${project.title} (${project.category})`,
-      fontSize: 10,
+      fontSize: 10.5,
+      bold: true,
       spacingBefore: 8,
+    });
+    lines.push({
+      text: `  ${project.summary}`,
+      fontSize: 9.5,
+      spacingBefore: 3,
+    });
+    lines.push({
+      text: `  Tech: ${project.techStack.join(', ')}`,
+      fontSize: 9,
+      spacingBefore: 2,
     });
   }
 
-  lines.push({ text: 'CERTIFICATIONS', fontSize: 12, bold: true, spacingBefore: 20 });
+  lines.push({ text: 'CERTIFICATIONS', fontSize: 12, bold: true, spacingBefore: 18 });
 
   for (const cert of CERTIFICATIONS) {
     lines.push({
-      text: `- ${cert.title} - ${cert.issuer}`,
+      text: `- ${cert.title} - ${cert.issuer} (${cert.domain})`,
       fontSize: 10,
       spacingBefore: 8,
     });
@@ -59,6 +106,7 @@ function generatePdfBytes(): Uint8Array {
 
   let cursorY = 740;
   const leftMargin = 54;
+  const bottomMargin = 54;
 
   // Header accent rule
   commands.push('0.31 0.27 0.90 RG');
@@ -66,15 +114,21 @@ function generatePdfBytes(): Uint8Array {
   commands.push(`${leftMargin} 762 m 558 762 l S`);
 
   for (const line of lines) {
+    const maxChars = Math.floor(490 / (line.fontSize * 0.52));
+    const wrapped = wrapText(line.text, maxChars);
     cursorY -= line.spacingBefore ?? 0;
-    const fontRef = line.bold ? '/F2' : '/F1';
-    commands.push('BT');
-    commands.push(`${fontRef} ${line.fontSize} Tf`);
-    commands.push('0.10 0.11 0.16 rg');
-    commands.push(`1 0 0 1 ${leftMargin} ${cursorY} Tm`);
-    commands.push(`(${escapePdfText(line.text)}) Tj`);
-    commands.push('ET');
-    cursorY -= line.fontSize + 4;
+
+    for (const segment of wrapped) {
+      if (cursorY < bottomMargin) break;
+      const fontRef = line.bold ? '/F2' : '/F1';
+      commands.push('BT');
+      commands.push(`${fontRef} ${line.fontSize} Tf`);
+      commands.push('0.10 0.11 0.16 rg');
+      commands.push(`1 0 0 1 ${leftMargin} ${cursorY} Tm`);
+      commands.push(`(${escapePdfText(segment)}) Tj`);
+      commands.push('ET');
+      cursorY -= line.fontSize + 4;
+    }
   }
 
   const streamContent = commands.join('\n');

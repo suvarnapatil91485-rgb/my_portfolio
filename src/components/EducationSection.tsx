@@ -37,6 +37,20 @@ export function EducationSection() {
               </p>
             </div>
           </div>
+
+          <div className="mt-6 border-t border-white/10 pt-5">
+            <p className="text-xs font-medium text-[#8d95b0]">Core Coursework &amp; Technical Focus</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {EDUCATION.coursework.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-lg border border-white/10 bg-[#111525] px-3 py-1.5 text-xs font-medium text-[#cbd2e6]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -19,7 +19,7 @@ export function ResumeSection({ onDownloadResume, resumeDownloaded }: ResumeSect
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           {/* Action column */}
-          <div className="rounded-2xl border border-white/10 bg-[#0b0d16] p-6 sm:p-8 lg:col-span-5">
+          <div className="no-print rounded-2xl border border-white/10 bg-[#0b0d16] p-6 sm:p-8 lg:col-span-5">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#121629] text-[#60a5fa]">
               <FileText className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -88,11 +88,14 @@ export function ResumeSection({ onDownloadResume, resumeDownloaded }: ResumeSect
                 <h4 className="font-display text-xs font-semibold tracking-wide text-[#8b80ff]">
                   Projects
                 </h4>
-                <ul className="mt-2 space-y-2 text-sm text-[#cbd2e6]">
+                <ul className="mt-2.5 space-y-2.5 text-sm text-[#cbd2e6]">
                   {PROJECTS.map((project) => (
-                    <li key={project.id} className="flex items-center justify-between gap-4">
+                    <li
+                      key={project.id}
+                      className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                    >
                       <span>{project.title}</span>
-                      <span className="text-xs text-[#8d95b0]">{project.category}</span>
+                      <span className="text-xs text-[#8d95b0] shrink-0">{project.category}</span>
                     </li>
                   ))}
                 </ul>
@@ -102,11 +105,14 @@ export function ResumeSection({ onDownloadResume, resumeDownloaded }: ResumeSect
                 <h4 className="font-display text-xs font-semibold tracking-wide text-[#8b80ff]">
                   Certifications
                 </h4>
-                <ul className="mt-2 space-y-2 text-sm text-[#cbd2e6]">
+                <ul className="mt-2.5 space-y-2.5 text-sm text-[#cbd2e6]">
                   {CERTIFICATIONS.map((cert) => (
-                    <li key={cert.id} className="flex items-center justify-between gap-4">
+                    <li
+                      key={cert.id}
+                      className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                    >
                       <span>{cert.title}</span>
-                      <span className="text-xs text-[#8d95b0]">{cert.issuer}</span>
+                      <span className="text-xs text-[#8d95b0] shrink-0">{cert.issuer}</span>
                     </li>
                   ))}
                 </ul>

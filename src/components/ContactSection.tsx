@@ -1,5 +1,5 @@
-import { ArrowUpRight, Check, Copy, Github, Linkedin, MapPin, Send } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { EDUCATION } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 
@@ -8,6 +8,12 @@ interface FormState {
   email: string;
   subject: string;
   message: string;
+}
+
+interface FieldErrors {
+  name?: string;
+  email?: string;
+  message?: string;
 }
 
 const INITIAL_FORM: FormState = {
@@ -19,9 +25,25 @@ const INITIAL_FORM: FormState = {
 
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [error, setError] = useState<string>('');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submittedData, setSubmittedData] = useState<FormState | null>(null);
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const updateField = (field: keyof FormState, value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (field in fieldErrors) {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -30,17 +52,28 @@ export function ContactSection() {
     const trimmedSubject = form.subject.trim();
     const trimmedMessage = form.message.trim();
 
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setError('Please enter your name, email address, and message.');
+    const nextErrors: FieldErrors = {};
+
+    if (!trimmedName) {
+      nextErrors.name = 'Please enter your name.';
+    }
+
+    if (!trimmedEmail) {
+      nextErrors.email = 'Please enter your email address.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+
+    if (!trimmedMessage) {
+      nextErrors.message = 'Please enter a message.';
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-
-    setError('');
+    setFieldErrors({});
     setSubmittedData({
       name: trimmedName,
       email: trimmedEmail,
@@ -50,17 +83,30 @@ export function ContactSection() {
     setForm(INITIAL_FORM);
   };
 
+  const formattedMessage = submittedData
+    ? `From: ${submittedData.name} (${submittedData.email})\nSubject: ${submittedData.subject}\n\n${submittedData.message}`
+    : '';
+
   const handleCopySummary = async () => {
-    if (!submittedData) return;
-    const summary = `From: ${submittedData.name} (${submittedData.email})\nSubject: ${submittedData.subject}\n\n${submittedData.message}`;
+    if (!formattedMessage) return;
     try {
-      await navigator.clipboard.writeText(summary);
+      await navigator.clipboard.writeText(formattedMessage);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
       setCopied(false);
     }
   };
+
+  const mailtoHref = submittedData
+    ? `mailto:?subject=${encodeURIComponent(submittedData.subject)}&body=${encodeURIComponent(formattedMessage)}`
+    : '#';
 
   return (
     <section id="contact" className="py-16 sm:py-20">
@@ -98,7 +144,7 @@ export function ContactSection() {
                     href="https://github.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex min-h-11 items-center justify-between rounded-xl border border-white/10 bg-[#101322] px-4 py-3 text-sm font-medium text-white transition-colors hover:border-[#7c5cff]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
+                    className="group flex min-h-11 items-center justify-between rounded-xl border border-white/10 bg-[#101322] px-4 py-3 text-sm font-medium text-white transition-colors hover:border-[#7c5cff]/50 hover:bg-[#13182b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
                   >
                     <span className="flex items-center gap-3">
                       <Github className="h-4 w-4 text-[#a78bfa]" aria-hidden="true" />
@@ -114,7 +160,7 @@ export function ContactSection() {
                     href="https://linkedin.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex min-h-11 items-center justify-between rounded-xl border border-white/10 bg-[#101322] px-4 py-3 text-sm font-medium text-white transition-colors hover:border-[#60a5fa]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
+                    className="group flex min-h-11 items-center justify-between rounded-xl border border-white/10 bg-[#101322] px-4 py-3 text-sm font-medium text-white transition-colors hover:border-[#60a5fa]/50 hover:bg-[#13182b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
                   >
                     <span className="flex items-center gap-3">
                       <Linkedin className="h-4 w-4 text-[#60a5fa]" aria-hidden="true" />
@@ -135,10 +181,10 @@ export function ContactSection() {
           </div>
 
           {/* Interactive Contact Form */}
-          <div className="rounded-2xl border border-white/10 bg-[#0b0d16] p-6 sm:p-8 lg:col-span-7">
+          <div className="no-print rounded-2xl border border-white/10 bg-[#0b0d16] p-6 sm:p-8 lg:col-span-7">
             <h3 className="font-display text-xl font-semibold text-white">Send a Message</h3>
             <p className="mt-1 text-sm text-[#9ca4bf]">
-              Compose an inquiry directly below.
+              Compose an inquiry below to copy or open in your email client.
             </p>
 
             {submittedData ? (
@@ -151,14 +197,18 @@ export function ContactSection() {
                 </div>
                 <p className="mt-2 text-sm text-[#b2b9d0]">
                   Thank you, <span className="font-medium text-white">{submittedData.name}</span>.
-                  Your message has been recorded in this session.
+                  Your inquiry is ready to copy or open in your mail application.
                 </p>
+
+                <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-lg border border-white/10 bg-[#070912] p-4 font-sans text-xs leading-relaxed text-[#cbd2e6]">
+                  {formattedMessage}
+                </pre>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-[#0b0d16] px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white/30 cursor-pointer"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-[#0b0d16] px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white/30 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
                   >
                     {copied ? (
                       <>
@@ -173,10 +223,18 @@ export function ContactSection() {
                     )}
                   </button>
 
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium text-white gradient-accent-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Open in Email App</span>
+                  </a>
+
                   <button
                     type="button"
                     onClick={() => setSubmittedData(null)}
-                    className="inline-flex min-h-10 items-center rounded-lg px-4 py-2 text-xs font-medium text-[#a3aac2] transition-colors hover:text-white cursor-pointer"
+                    className="inline-flex min-h-10 items-center rounded-lg px-4 py-2 text-xs font-medium text-[#a3aac2] transition-colors hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
                   >
                     Send Another Message
                   </button>
@@ -196,11 +254,22 @@ export function ContactSection() {
                       id="contact-name"
                       type="text"
                       value={form.name}
-                      onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
+                      onChange={(e) => updateField('name', e.target.value)}
                       placeholder="Your name"
-                      className="mt-1.5 w-full rounded-lg border border-white/12 bg-[#06070c] px-3.5 py-2.5 text-sm text-white placeholder-[#5c637d] transition-colors focus:border-[#7c5cff] focus:outline-none"
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
+                      className={`mt-1.5 w-full rounded-lg border bg-[#06070c] px-3.5 py-2.5 text-sm text-white placeholder-[#7c85a6] transition-colors focus:outline-none ${
+                        fieldErrors.name
+                          ? 'border-rose-400/70 focus:border-rose-400'
+                          : 'border-white/12 focus:border-[#7c5cff]'
+                      }`}
                       required
                     />
+                    {fieldErrors.name && (
+                      <p id="contact-name-error" role="alert" className="mt-1 text-xs text-rose-400">
+                        {fieldErrors.name}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -214,11 +283,22 @@ export function ContactSection() {
                       id="contact-email"
                       type="email"
                       value={form.email}
-                      onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
+                      onChange={(e) => updateField('email', e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-1.5 w-full rounded-lg border border-white/12 bg-[#06070c] px-3.5 py-2.5 text-sm text-white placeholder-[#5c637d] transition-colors focus:border-[#7c5cff] focus:outline-none"
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
+                      className={`mt-1.5 w-full rounded-lg border bg-[#06070c] px-3.5 py-2.5 text-sm text-white placeholder-[#7c85a6] transition-colors focus:outline-none ${
+                        fieldErrors.email
+                          ? 'border-rose-400/70 focus:border-rose-400'
+                          : 'border-white/12 focus:border-[#7c5cff]'
+                      }`}
                       required
                     />
+                    {fieldErrors.email && (
+                      <p id="contact-email-error" role="alert" className="mt-1 text-xs text-rose-400">
+                        {fieldErrors.email}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -227,15 +307,15 @@ export function ContactSection() {
                     htmlFor="contact-subject"
                     className="block text-xs font-medium text-[#b2b9d0]"
                   >
-                    Subject
+                    Subject <span className="text-[#7c85a6]">(Optional)</span>
                   </label>
                   <input
                     id="contact-subject"
                     type="text"
                     value={form.subject}
-                    onChange={(e) => setForm((prev) => ({ ...prev, subject: e.target.value }))}
+                    onChange={(e) => updateField('subject', e.target.value)}
                     placeholder="Project collaboration or inquiry"
-                    className="mt-1.5 w-full rounded-lg border border-white/12 bg-[#06070c] px-3.5 py-2.5 text-sm text-white placeholder-[#5c637d] transition-colors focus:border-[#7c5cff] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/12 bg-[#06070c] px-3.5 py-2.5 text-sm text-white placeholder-[#7c85a6] transition-colors focus:border-[#7c5cff] focus:outline-none"
                   />
                 </div>
 
@@ -250,18 +330,23 @@ export function ContactSection() {
                     id="contact-message"
                     rows={4}
                     value={form.message}
-                    onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
+                    onChange={(e) => updateField('message', e.target.value)}
                     placeholder="Write your message here..."
-                    className="mt-1.5 w-full rounded-lg border border-white/12 bg-[#06070c] px-3.5 py-2.5 text-sm text-white placeholder-[#5c637d] transition-colors focus:border-[#7c5cff] focus:outline-none"
+                    aria-invalid={Boolean(fieldErrors.message)}
+                    aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
+                    className={`mt-1.5 w-full rounded-lg border bg-[#06070c] px-3.5 py-2.5 text-sm text-white placeholder-[#7c85a6] transition-colors focus:outline-none ${
+                      fieldErrors.message
+                        ? 'border-rose-400/70 focus:border-rose-400'
+                        : 'border-white/12 focus:border-[#7c5cff]'
+                    }`}
                     required
                   />
+                  {fieldErrors.message && (
+                    <p id="contact-message-error" role="alert" className="mt-1 text-xs text-rose-400">
+                      {fieldErrors.message}
+                    </p>
+                  )}
                 </div>
-
-                {error && (
-                  <p role="alert" className="text-xs font-medium text-rose-400">
-                    {error}
-                  </p>
-                )}
 
                 <div className="pt-2">
                   <button

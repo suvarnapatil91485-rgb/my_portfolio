@@ -12,6 +12,10 @@
     color-scheme: dark;
   }
 
+  body {
+    overflow-x: clip;
+  }
+
   h1,
   h2,
   h3,
@@ -44,6 +48,13 @@
   );
 }
 
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -59,9 +70,34 @@
 }
 
 @media print {
+  html,
   body {
     background: #ffffff !important;
     color: #111827 !important;
+  }
+
+  section {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+    break-inside: avoid;
+  }
+
+  [class*="bg-[#"] {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+  }
+
+  .gradient-accent-text {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #312e81 !important;
+  }
+
+  [class*="text-white"],
+  [class*="text-[#"] {
+    color: #1f2937 !important;
   }
 
   header,

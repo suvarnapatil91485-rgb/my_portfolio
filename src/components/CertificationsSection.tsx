@@ -12,11 +12,11 @@ export function CertificationsSection() {
           subtitle="Completed technical certifications and current undergraduate academic track."
         />
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CERTIFICATIONS.map((cert, idx) => (
             <article
               key={cert.id}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0d16] p-6 transition-colors duration-150 hover:border-[#7c5cff]/45"
+              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0d16] p-6 transition-colors duration-150 hover:border-[#7c5cff]/45 hover:bg-[#0f1322]"
             >
               <div>
                 <div className="flex items-center justify-between gap-4">
@@ -34,7 +34,7 @@ export function CertificationsSection() {
               </div>
 
               <div className="mt-6 border-t border-white/10 pt-4">
-                <div className="flex items-center gap-2 text-sm text-[#b2b9d0]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#b2b9d0]">
                   <span className="font-medium text-white">{cert.issuer}</span>
                   <span aria-hidden="true">·</span>
                   <span className="text-[#8d95b0]">{cert.domain}</span>
@@ -46,7 +46,7 @@ export function CertificationsSection() {
 
         {/* Academic Milestones / Achievements summary */}
         <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b0d16] p-6">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-base font-medium text-white">
                 Academic Track &amp; Milestones
@@ -55,7 +55,7 @@ export function CertificationsSection() {
                 Pursuing {EDUCATION.degree} at {EDUCATION.institution}, {EDUCATION.location} ({EDUCATION.yearOfStudy}).
               </p>
             </div>
-            <span className="font-display text-sm font-medium tabular-nums text-[#60a5fa] whitespace-nowrap shrink-0">
+            <span className="self-start rounded-full border border-[#60a5fa]/30 bg-[#101b33] px-3 py-1 font-display text-xs font-medium tabular-nums text-[#7db4ff] whitespace-nowrap shrink-0 sm:self-center">
               Class of {EDUCATION.expectedGraduation}
             </span>
           </div>

@@ -49,18 +49,18 @@ export function AboutSection() {
 
           <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-6">
             {FOCUS_AREAS.map((area, idx) => (
-              <div key={area.title} className="py-5 first:pt-2 last:pb-2">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-display text-xs font-semibold tabular-nums text-[#60a5fa]">
-                    0{idx + 1}
-                  </span>
+              <div key={area.title} className="flex items-baseline gap-3.5 py-5 first:pt-2 last:pb-2">
+                <span className="w-5 shrink-0 font-display text-xs font-semibold tabular-nums text-[#60a5fa]">
+                  0{idx + 1}
+                </span>
+                <div>
                   <h3 className="font-display text-base font-medium text-white">
                     {area.title}
                   </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#9ca4bf]">
+                    {area.detail}
+                  </p>
                 </div>
-                <p className="mt-1.5 pl-6 text-sm leading-relaxed text-[#9ca4bf]">
-                  {area.detail}
-                </p>
               </div>
             ))}
           </div>
