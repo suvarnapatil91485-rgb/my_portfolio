@@ -36,7 +36,7 @@ export function HeroSection({ onDownloadResume, resumeDownloaded }: HeroSectionP
 
               <p className="mt-5 text-sm font-medium uppercase tracking-[0.18em] text-[#a5acc5]">Hello, I’m</p>
               <h1 className="mt-1 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[4.25rem] text-balance">
-                <span className="gradient-accent-text">Suvarna Patil</span>
+                <span className="gradient-accent-text">Suvarna</span>
               </h1>
               <p className="mt-4 font-display text-xl font-medium leading-snug text-[#eef0f8] sm:text-2xl">
                 Building thoughtful AI and web experiences.

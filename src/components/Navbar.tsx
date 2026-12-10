@@ -56,16 +56,14 @@ export function Navbar({ activeSection }: NavbarProps) {
       className="sticky top-0 z-40 border-b border-white/10 bg-[#06070c]/88 backdrop-blur-md"
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
-        {/* Brand wordmark */}
         <a
           href="#home"
           onClick={handleLinkClick}
-          className="font-display text-base font-semibold tracking-tight text-white whitespace-nowrap shrink-0 sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c5cff]"
+          className="font-display text-base font-semibold tracking-tight text-white whitespace-nowrap shrink-0 sm:text-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a78bfa]"
         >
-          AI &amp; ML Portfolio
+          Suvarna
         </a>
 
-        {/* Desktop & Tablet navigation */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-4 lg:gap-6"
@@ -78,7 +76,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 lg:text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c5cff] ${
+                className={`relative py-1 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 lg:text-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a78bfa] ${
                   isActive ? 'text-white' : 'text-[#a3aac2] hover:text-white'
                 }`}
               >
@@ -94,12 +92,11 @@ export function Navbar({ activeSection }: NavbarProps) {
           })}
         </nav>
 
-        {/* Primary CTA on tablet/desktop, menu toggle on mobile */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contact"
             aria-current={isContactActive ? 'location' : undefined}
-            className={`hidden md:inline-flex items-center justify-center rounded-lg px-4 py-2 text-xs font-medium text-white gradient-accent-bg transition-transform duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 lg:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff] ${
+            className={`hidden md:inline-flex items-center justify-center rounded-lg px-4 py-2 text-xs font-medium text-white gradient-accent-bg transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a78bfa] ${
               isContactActive ? 'ring-2 ring-[#a78bfa]/70 ring-offset-2 ring-offset-[#06070c]' : ''
             }`}
           >
@@ -112,14 +109,13 @@ export function Navbar({ activeSection }: NavbarProps) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#0d101a] text-[#eef0f8] transition-colors hover:border-white/25 md:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#0d101a] text-[#eef0f8] transition-colors hover:border-white/25 md:hidden cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
       {mobileMenuOpen && (
         <nav
           id="mobile-navigation-drawer"

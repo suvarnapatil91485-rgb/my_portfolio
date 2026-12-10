@@ -95,12 +95,10 @@ export const PROJECTS: ProjectItem[] = [
       'Supabase PostgreSQL',
     ],
     githubUrl: 'https://github.com/suvarnapatil91485-rgb/VoiceBridge',
-    // No frontend deployment URL is published in the repository yet.
+    liveDemoUrl: 'https://voicebridge-kiha.onrender.com/?utm_source=chatgpt.com',
     screenshots: [
-      { label: 'Main dashboard', alt: 'Actual VoiceBridge main dashboard screenshot, awaiting supplied image' },
-      { label: 'Speech-to-Text', alt: 'Actual VoiceBridge Speech-to-Text screenshot, awaiting supplied image' },
-      { label: 'Translation', alt: 'Actual VoiceBridge translation screenshot, awaiting supplied image' },
-      { label: 'Audio upload', alt: 'Actual VoiceBridge audio upload screenshot, awaiting supplied image' },
+      { label: 'Main dashboard', alt: 'VoiceBridge main dashboard' },
+      { label: 'Text-to-Speech translation', alt: 'VoiceBridge text-to-speech translation screen' },
     ],
   },
   {

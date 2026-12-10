@@ -28,7 +28,7 @@ export function AboutSection() {
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-5 text-base leading-relaxed text-[#b2b9d0] lg:col-span-6">
-            <p className="font-display text-xl font-semibold text-white">I’m Suvarna Patil.</p>
+            <p className="font-display text-xl font-semibold text-white">I’m Suvarna.</p>
             <p>
               I am a second-year undergraduate pursuing a{' '}
               <span className="font-medium text-white">{EDUCATION.degree}</span> at{' '}
