@@ -1,6 +1,8 @@
 import heroAbstractImage from '../assets/images/hero_aiml_abstract_1796385924733.jpg';
 import eventBookingImage from '../assets/images/project_event_booking_1796385925748.jpg';
 import iplBookingImage from '../assets/images/project_ipl_booking_1796385926006.jpg';
+import voiceBridgeDashboardImage from '../assets/images/dashboard.png';
+import voiceBridgeSpeechToTextImage from '../assets/images/speechtotext.png';
 
 export type SkillCategory = 'Languages' | 'Frontend' | 'Backend & Tools';
 
@@ -96,9 +98,19 @@ export const PROJECTS: ProjectItem[] = [
     ],
     githubUrl: 'https://github.com/suvarnapatil91485-rgb/VoiceBridge',
     liveDemoUrl: 'https://voicebridge-kiha.onrender.com/?utm_source=chatgpt.com',
+    imagePath: voiceBridgeDashboardImage,
+    imageAlt: 'VoiceBridge dashboard interface',
     screenshots: [
-      { label: 'Main dashboard', alt: 'VoiceBridge main dashboard' },
-      { label: 'Text-to-Speech translation', alt: 'VoiceBridge text-to-speech translation screen' },
+      {
+        label: 'Dashboard',
+        src: voiceBridgeDashboardImage,
+        alt: 'VoiceBridge dashboard showing the accessibility communication platform overview',
+      },
+      {
+        label: 'Speech-to-Text',
+        src: voiceBridgeSpeechToTextImage,
+        alt: 'VoiceBridge speech-to-text interface with recognized and translated transcript',
+      },
     ],
   },
   {
