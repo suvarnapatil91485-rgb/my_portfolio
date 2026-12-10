@@ -3,6 +3,8 @@ import eventBookingImage from '../assets/images/project_event_booking_1796385925
 import iplBookingImage from '../assets/images/project_ipl_booking_1796385926006.jpg';
 import voiceBridgeDashboardImage from '../assets/images/dashboard.png';
 import voiceBridgeSpeechToTextImage from '../assets/images/speechtotext.png';
+import voiceBridgeTextToSpeechImage from '../assets/images/texttospeech.png';
+import voiceBridgeHistoryImage from '../assets/images/history.png';
 
 export type SkillCategory = 'Languages' | 'Frontend' | 'Backend & Tools';
 
@@ -110,6 +112,16 @@ export const PROJECTS: ProjectItem[] = [
         label: 'Speech-to-Text',
         src: voiceBridgeSpeechToTextImage,
         alt: 'VoiceBridge speech-to-text interface with recognized and translated transcript',
+      },
+      {
+        label: 'Text-to-Speech',
+        src: voiceBridgeTextToSpeechImage,
+        alt: 'VoiceBridge text-to-speech voice studio interface',
+      },
+      {
+        label: 'History',
+        src: voiceBridgeHistoryImage,
+        alt: 'VoiceBridge saved transcript history interface',
       },
     ],
   },
