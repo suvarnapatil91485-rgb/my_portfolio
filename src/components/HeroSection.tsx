@@ -20,7 +20,6 @@ export function HeroSection({ onDownloadResume, resumeDownloaded }: HeroSectionP
     <section id="home" className="relative pt-10 pb-16 sm:pt-16 sm:pb-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left column: Typographic hierarchy */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -35,15 +34,14 @@ export function HeroSection({ onDownloadResume, resumeDownloaded }: HeroSectionP
                 <span>{EDUCATION.institution}, {EDUCATION.location}</span>
               </div>
 
-              <h1 className="mt-5 font-display text-3xl font-semibold leading-[1.14] tracking-tight text-white sm:text-5xl lg:text-[3.25rem] text-balance">
-                Engineering foundations in{' '}
-                <span className="gradient-accent-text">
-                  Artificial Intelligence
-                </span>{' '}
-                and modern web systems.
+              <p className="mt-5 text-sm font-medium uppercase tracking-[0.18em] text-[#a5acc5]">Hello, I’m</p>
+              <h1 className="mt-1 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-[4.25rem] text-balance">
+                <span className="gradient-accent-text">Suvarna Patil</span>
               </h1>
-
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#b2b9d0] sm:mt-6 sm:text-lg">
+              <p className="mt-4 font-display text-xl font-medium leading-snug text-[#eef0f8] sm:text-2xl">
+                Building thoughtful AI and web experiences.
+              </p>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#b2b9d0] sm:mt-5 sm:text-lg">
                 Second-year B.Tech Artificial Intelligence and Machine Learning undergraduate at{' '}
                 {EDUCATION.institution}, {EDUCATION.location}. Focused on Python, data structures,
                 and building clean interactive web applications with React, Vite, and Supabase.
@@ -54,24 +52,14 @@ export function HeroSection({ onDownloadResume, resumeDownloaded }: HeroSectionP
               <button
                 type="button"
                 onClick={onDownloadResume}
-                className="inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg px-6 py-3 text-sm font-medium text-white gradient-accent-bg transition-transform duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
+                className="inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg px-6 py-3 text-sm font-medium text-white gradient-accent-bg transition-transform duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a78bfa]"
               >
-                {resumeDownloaded ? (
-                  <>
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                    <span>Resume Downloaded</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>Download Resume</span>
-                  </>
-                )}
+                {resumeDownloaded ? <Check className="h-4 w-4" aria-hidden="true" /> : <Download className="h-4 w-4" aria-hidden="true" />}
+                <span>{resumeDownloaded ? 'Resume Downloaded' : 'Download Resume'}</span>
               </button>
-
               <a
                 href="#projects"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#0e111b] px-5 py-3 text-sm font-medium text-[#e4e7f5] transition-colors duration-150 hover:border-[#7c5cff]/60 hover:bg-[#131726] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5cff]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#0e111b] px-5 py-3 text-sm font-medium text-[#e4e7f5] transition-colors duration-150 hover:border-white/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a78bfa]"
               >
                 <span>View Projects</span>
                 <ArrowDownRight className="h-4 w-4 text-[#8b80ff]" aria-hidden="true" />
@@ -79,7 +67,6 @@ export function HeroSection({ onDownloadResume, resumeDownloaded }: HeroSectionP
             </div>
           </motion.div>
 
-          {/* Right column: Balanced focal visual */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -94,30 +81,22 @@ export function HeroSection({ onDownloadResume, resumeDownloaded }: HeroSectionP
                 loading="eager"
                 className="h-full w-full object-cover"
               />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06070c]/90 via-[#06070c]/20 to-transparent"
-              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06070c]/90 via-[#06070c]/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-5 sm:p-6">
                 <p className="text-xs font-medium tracking-wide text-[#cbd2e6]">
                   B.Tech AI &amp; ML · Class of <span className="tabular-nums text-white">{EDUCATION.expectedGraduation}</span>
                 </p>
-                <span className="rounded-full border border-white/15 bg-[#06070c]/75 px-2.5 py-1 text-[11px] font-medium text-[#a78bfa] backdrop-blur-sm">
-                  Bengaluru
-                </span>
+                <span className="rounded-full border border-white/15 bg-[#06070c]/75 px-2.5 py-1 text-[11px] font-medium text-[#a78bfa] backdrop-blur-sm">Bengaluru</span>
               </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Full-width 4-column summary strip below hero split */}
         <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
           {HERO_FACTS.map((fact) => (
             <div key={fact.label} className="bg-[#0b0d16] p-4 sm:p-5 lg:p-6">
               <p className="text-xs font-medium text-[#8d95b0]">{fact.label}</p>
-              <p className="mt-1.5 font-display text-sm font-medium text-white tabular-nums sm:text-base">
-                {fact.value}
-              </p>
+              <p className="mt-1.5 font-display text-sm font-medium text-white tabular-nums sm:text-base">{fact.value}</p>
             </div>
           ))}
         </div>

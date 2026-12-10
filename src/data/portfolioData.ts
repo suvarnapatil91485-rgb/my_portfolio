@@ -17,8 +17,11 @@ export interface ProjectItem {
   summary: string;
   highlights: string[];
   techStack: string[];
-  imagePath: string;
-  imageAlt: string;
+  imagePath?: string;
+  imageAlt?: string;
+  githubUrl?: string;
+  liveDemoUrl?: string;
+  screenshots?: { label: string; src?: string; alt: string }[];
 }
 
 export interface CertificationItem {
@@ -66,6 +69,40 @@ export const SKILLS: SkillItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'voicebridge',
+    title: 'VoiceBridge – Accessibility Speech Assistant',
+    category: 'Accessibility Web Application',
+    summary:
+      'A multilingual, accessibility-first communication assistant that brings speech recognition, text-to-speech, translation, recorded-audio transcription, and transcript management together in a responsive interface.',
+    highlights: [
+      'Speech-to-Text: transcribe live speech in the browser, with recorded-audio upload and transcription support.',
+      'Text-to-Speech: turn typed messages into spoken audio with voice, speed, and pitch controls.',
+      'Multilingual Translation: translate between supported languages and view original and translated text side by side.',
+      'Audio Upload: upload and preview recorded audio files for transcription.',
+      'Transcript Management: copy, download, save, search, edit, and manage transcript history.',
+      'Responsive and accessible interface with keyboard navigation, adjustable text, and contrast controls.',
+    ],
+    techStack: [
+      'React 18',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Lucide React',
+      'Web Speech API',
+      'Node.js',
+      'Express',
+      'Supabase PostgreSQL',
+    ],
+    githubUrl: 'https://github.com/suvarnapatil91485-rgb/VoiceBridge',
+    // No frontend deployment URL is published in the repository yet.
+    screenshots: [
+      { label: 'Main dashboard', alt: 'Actual VoiceBridge main dashboard screenshot, awaiting supplied image' },
+      { label: 'Speech-to-Text', alt: 'Actual VoiceBridge Speech-to-Text screenshot, awaiting supplied image' },
+      { label: 'Translation', alt: 'Actual VoiceBridge translation screenshot, awaiting supplied image' },
+      { label: 'Audio upload', alt: 'Actual VoiceBridge audio upload screenshot, awaiting supplied image' },
+    ],
+  },
   {
     id: 'event-ticket-booking',
     title: 'Event Ticket Booking Web Application',
